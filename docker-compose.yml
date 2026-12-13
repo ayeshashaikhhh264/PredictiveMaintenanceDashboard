@@ -1,0 +1,19 @@
+services:
+  dashboard:
+    build: .
+    container_name: predictive-maintenance-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      MODEL_API_URL: http://model-api:8000/predict
+      ALERT_THRESHOLD: "0.70"
+    depends_on:
+      - model-api
+  model-api:
+    build: .
+    container_name: predictive-maintenance-api
+    command: ["python", "api.py"]
+    ports:
+      - "8000:8000"
+    environment:
+      ALERT_THRESHOLD: "0.70"
